@@ -1,7 +1,7 @@
 import styles from './Container.module.css';
 
 interface ContainerProps {
-  children: React.ReactElement | React.ReactElement[]
+  children: React.ReactNode
   backgroundColor?: string
 }
 

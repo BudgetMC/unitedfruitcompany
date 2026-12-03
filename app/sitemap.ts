@@ -12,12 +12,13 @@ const categorySlugs = [
   'timeline'
 ]
 
+const postRouteCategories = ['articles', 'biographies', 'documents', 'timeline']
+
 export default async function generateSiteMaps(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts()
 
   const items: MetadataRoute.Sitemap = [{
     url: baseUrl,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 1
   }]
@@ -25,19 +26,18 @@ export default async function generateSiteMaps(): Promise<MetadataRoute.Sitemap>
   for (const catSlug of categorySlugs) {
     items.push({
       url: `${baseUrl}/${catSlug}`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1
     })
   }
 
   for (const post of posts) {
-    const mainCategory = post.categories[0]
+    const routeCategory = post.categories.find((c) => postRouteCategories.includes(c))
 
-    if (mainCategory !== 'bibliography') {
+    if (routeCategory) {
       items.push({
-        url: `${baseUrl}/${mainCategory}/${post.slug}`,
-        lastModified: new Date(),
+        url: `${baseUrl}/${routeCategory}/${post.slug}`,
+        lastModified: new Date(post.date),
         changeFrequency: 'monthly',
         priority: 1
       })

@@ -18,11 +18,14 @@ interface Props {
 export default function PostListPage({ category, label, initialPosts, pageCount, tags }: Props) {
   const postsToShow = usePageQuery(category, initialPosts);
   const pageParam = useQueryState('page', true);
+  const searchParam = useQueryState('search');
 
   return (
     <WideContainer>
       <PostList label={label} posts={postsToShow} tags={tags} />
-      <PagePicker pageCount={pageCount} setPage={pageParam.setValue} />
+      {!searchParam.value && (
+        <PagePicker pageCount={pageCount} setPage={pageParam.setValue} />
+      )}
     </WideContainer>
   );
 }

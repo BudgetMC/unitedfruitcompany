@@ -1,5 +1,9 @@
 .dropdownToggle {
   display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
 }
 
 .dropdownToggle svg {

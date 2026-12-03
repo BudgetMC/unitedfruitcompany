@@ -22,28 +22,19 @@ const TagDisplay: React.FC<Props> = ({
     setSearchValue(tag);
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLLIElement>) => {
-    if (event.key === "Enter") {
-      const search = (event.target as HTMLElement).innerText;
-      setTag(search);
-    }
-  };
-
   const handleTagDisplay = () => {
     if (showTags && tags.length > 0) {
       return (
         <ul className={styles.tagList}>
           {tags.map((tag, index) => (
-            <li
-              className={styles.tagItem}
-              tabIndex={0}
-              key={index}
-              onClick={() => setTag(tag)}
-              onKeyDown={(event: React.KeyboardEvent<HTMLLIElement>) =>
-                handleKeyDown(event)
-              }
-            >
-              {tag}
+            <li key={index}>
+              <button
+                className={styles.tagItem}
+                onClick={() => setTag(tag)}
+                type="button"
+              >
+                {tag}
+              </button>
             </li>
           ))}
         </ul>

@@ -22,6 +22,8 @@
 }
 
 .tagItem {
+  border: none;
+  font: inherit;
   background: var(--surface-accent);
   color: var(--on-accent);
   padding: 5px;

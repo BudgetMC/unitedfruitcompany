@@ -14,7 +14,7 @@ const HomeGrid: React.FC<Props> = ({ link, label, imagePath }) => {
     <Link href={link} passHref>
       <div className={styles.itemContainer}>
         <Image
-          alt={label}
+          alt=""
           height='100%'
           src={imagePath}
           width='100%'

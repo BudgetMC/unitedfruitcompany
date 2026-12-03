@@ -16,8 +16,10 @@ const TagToggle: React.FC<Props> = ({ display }) => {
 
   return (
     <button
+      aria-expanded={display}
+      aria-label={display ? "Hide tags" : "Show tags"}
       className={styles.toggleButton}
-      role='button'
+      type="button"
     >
       {getIcon()}
     </button>

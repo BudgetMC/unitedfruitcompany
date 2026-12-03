@@ -38,7 +38,6 @@ const CloserLook: React.FC<Props> = ({
           onClick={() => setCloserLook(false)}
           tabIndex={0}
           ref={closeButtonRef}
-          role='button'
         >
           <XLg />
         </button>

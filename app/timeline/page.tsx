@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPostsForDisplay } from "../../lib/posts";
+import { getAllPostsForDisplay } from "../../lib/posts";
 import TimelineDisplay from "../../components/Timeline";
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TimelinePage() {
-  const posts = await getPostsForDisplay("Timeline");
+  const posts = await getAllPostsForDisplay("Timeline");
 
   return <TimelineDisplay posts={posts} />;
 }

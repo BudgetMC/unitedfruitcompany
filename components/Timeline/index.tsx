@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ListedPost } from "../../lib/types";
 import useScreenHeight from "../../hooks/useScreenHeight";
 import Banner from "./Banner";
@@ -27,7 +27,13 @@ const scrolltoItem = (index: number) => {
   window.scroll({ top: amountToScroll, behavior: "smooth" });
 };
 
-const Timeline: React.FC<Props> = ({ posts }) => {
+const Timeline: React.FC<Props> = ({ posts: unsortedPosts }) => {
+  // Sort the posts by date (they're all titled e.g. 1880-1900)
+  const posts = useMemo(
+    () => [...unsortedPosts].sort((a, b) => a.title.localeCompare(b.title)),
+    [unsortedPosts]
+  );
+
   const [scrollHeight, setScrollHeight] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activePost, setActivePost] = useState(posts[0]);
@@ -88,16 +94,6 @@ const Timeline: React.FC<Props> = ({ posts }) => {
     }
   }, [posts, screenHeight, scrollHeight]);
 
-  // Sort the posts by date (they're all titled e.g. 1880-1900)
-  const sortedPosts = posts.sort((a, b) => {
-    if (a.title > b.title) {
-      return 1;
-    } else if (a.title < b.title) {
-      return -1;
-    }
-    return 0;
-  });
-
   const topButtonIsActive = (
     typeof window !== "undefined" && activePost !== posts[0]
   )
@@ -127,7 +123,6 @@ const Timeline: React.FC<Props> = ({ posts }) => {
             pointerEvents: topButtonIsActive ? 'auto' : 'none',
             top: '20px'
           }}
-          role='button'
         >
           &#8593;
         </button>
@@ -139,12 +134,11 @@ const Timeline: React.FC<Props> = ({ posts }) => {
             filter: `opacity(${+bottomButtonIsActive})`,
             pointerEvents: bottomButtonIsActive ? 'auto' : 'none'
           }}
-          role='button'
         >
           &#8595;
         </button>
         <div>
-          {sortedPosts.map((post) => {
+          {posts.map((post) => {
             return (
               <div key={post.ID}>
                 <InfoBox post={post} activePost={activePost} />

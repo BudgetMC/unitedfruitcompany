@@ -7,8 +7,12 @@ const useQueryState = (name: string, isNumber?: boolean) => {
   const searchParams = useSearchParams();
 
   const setValue = useCallback(
-    (value: string | number) => {
+    (value: string | number, clear: string[] = []) => {
       const params = new URLSearchParams(searchParams?.toString())
+
+      for (const key of clear) {
+        params.delete(key)
+      }
 
       if (value) {
         params.set(name, value.toString())
@@ -27,7 +31,7 @@ const useQueryState = (name: string, isNumber?: boolean) => {
         })
       }
     },
-    [name, searchParams]
+    [name, pathname, router, searchParams]
   )
 
   const value = useMemo(() => {

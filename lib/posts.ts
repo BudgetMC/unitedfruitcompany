@@ -137,23 +137,25 @@ export const getTimelineMatches = async (
   });
 };
 
+const toListedPost = (post: Post): ListedPost => ({
+  ID: post.ID,
+  title: post.title,
+  date: post.date,
+  categories: post.categories,
+  slug: post.slug,
+  excerpt: post.excerpt,
+  tags: post.tags,
+  featured_image: post.featured_image ? post.featured_image : null,
+});
+
 export const getPostsForDisplay = async (category: string) => {
   const posts = await getCategoryFirstPage(category);
+  return posts.map(toListedPost);
+};
 
-  return posts.map((post) => {
-    const trimmedData: ListedPost = {
-      ID: post.ID,
-      title: post.title,
-      date: post.date,
-      categories: post.categories,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      tags: post.tags,
-      featured_image: post.featured_image ? post.featured_image : null,
-    };
-
-    return trimmedData;
-  });
+export const getAllPostsForDisplay = async (category: string) => {
+  const posts = await getCategory(category);
+  return posts.map(toListedPost);
 };
 
 export const getPostData = async (slug: string, category: string) => {
@@ -181,7 +183,13 @@ export const getPostData = async (slug: string, category: string) => {
 export const getAboutPost = async () => {
   const posts = await getPosts();
 
-  return posts.find(
-    (post) => post.title === "About the United Fruit Company Digital Archive"
+  const post = posts.find(
+    (post) => post.slug === "about-the-united-fruit-company-digital-archive"
   );
+
+  if (!post) {
+    notFound();
+  }
+
+  return post;
 };

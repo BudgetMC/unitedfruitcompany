@@ -41,14 +41,6 @@ const Navbar: React.FC = () => {
     }
   }, []);
 
-  const handleDropdownToggleIcon = () => {
-    if (displayDropdown) {
-      return <X onClick={() => toggleDropdown(!displayDropdown)} />;
-    } else {
-      return <List onClick={() => toggleDropdown(!displayDropdown)} />;
-    }
-  };
-
   const backgroundStyle = useMemo(() => ({
     backgroundColor: pathname === "/" ? "rgba(0, 0, 0, 0.6)" : "var(--surface-inverse)"
   }), [pathname]);
@@ -72,12 +64,20 @@ const Navbar: React.FC = () => {
         <nav className={styles.navRight}>
           <NavLinks />
         </nav>
-        <div className={styles.dropdownToggle}>
-          {handleDropdownToggleIcon()}
-        </div>
+        <button
+          aria-controls="mobile-nav"
+          aria-expanded={displayDropdown}
+          aria-label={displayDropdown ? "Close menu" : "Open menu"}
+          className={styles.dropdownToggle}
+          onClick={() => toggleDropdown(!displayDropdown)}
+          type="button"
+        >
+          {displayDropdown ? <X aria-hidden="true" /> : <List aria-hidden="true" />}
+        </button>
         {displayDropdown ? (
           <nav
             className={styles.mobileDropdown}
+            id="mobile-nav"
             style={backgroundStyle}
           >
             <NavLinks />

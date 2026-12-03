@@ -9,12 +9,12 @@ interface Props {
 const PostCard: React.FC<Props> = ({ post }) => {
   const handleImage = () => {
     if (post.featured_image) {
-      return <img src={`${post.featured_image}?w=200`} alt={post.title} />;
+      return <img src={`${post.featured_image}?w=200`} alt="" />;
     } else {
       return (
         <img
           src="https://unitedfruitcompany.wordpress.com/wp-content/uploads/2020/02/kurtz-phelan-600.jpg?w=300"
-          alt={post.title}
+          alt=""
         />
       );
     }

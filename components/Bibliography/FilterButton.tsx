@@ -22,7 +22,6 @@ const FilterButton: React.FC<Props> = ({ type, filter, setFilter }) => {
     <button
       className={isSelected ? `${styles.filterButton} ${styles.selected}` : styles.filterButton}
       onClick={() => setFilter(type)}
-      role='button'
     >
       <BibTypeIcon type={type} />
       {getLabel(type)}

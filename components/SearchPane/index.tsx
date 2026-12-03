@@ -23,9 +23,11 @@ const PaneContent: React.FC<Props> = ({ tags }) => {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
+  const setSearch = (value: string) => searchParam.setValue(value, ["page"]);
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    searchParam.setValue(searchValue);
+    setSearch(searchValue);
   };
 
   const handleQueryChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -34,16 +36,16 @@ const PaneContent: React.FC<Props> = ({ tags }) => {
 
   const reset = () => {
     setSearchValue("");
-    searchParam.setValue("");
+    setSearch("");
   };
 
   const handleResetButton = () => {
     if (searchValue !== "") {
       return (
         <button
+          aria-label="Clear search"
           className={styles.resetButton}
           onClick={reset}
-          role='button'
           type="reset"
         >
           <X />
@@ -76,7 +78,7 @@ const PaneContent: React.FC<Props> = ({ tags }) => {
             <TagDisplay
               tags={tags}
               defaultTagDisplay={true}
-              setQuery={searchParam.setValue}
+              setQuery={setSearch}
               setSearchValue={setSearchValue}
             />
           </div>
@@ -84,7 +86,7 @@ const PaneContent: React.FC<Props> = ({ tags }) => {
             <TagDisplay
               tags={tags}
               defaultTagDisplay={false}
-              setQuery={searchParam.setValue}
+              setQuery={setSearch}
               setSearchValue={setSearchValue}
             />
           </div>

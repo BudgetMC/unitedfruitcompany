@@ -16,7 +16,6 @@ const Banner: React.FC<Props> = ({ scrollToContent }) => {
       <button
         className={styles.seeMoreButton}
         onClick={() => scrollToContent()}
-        role='button'
       >
         <span>Explore</span>
         <ChevronDown />

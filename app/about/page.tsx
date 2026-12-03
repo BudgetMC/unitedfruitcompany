@@ -13,7 +13,7 @@ export default async function AboutPage() {
 
   return (
     <Container>
-      <Post post={post!} />
+      <Post post={post} />
     </Container>
   );
 }

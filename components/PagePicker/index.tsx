@@ -15,7 +15,6 @@ const PagePicker: React.FC<Props> = ({ pageCount, setPage }) => {
           className={styles.button}
           onClick={() => setPage(x)}
           key={x}
-          role='button'
         >
           {x}
         </button>

@@ -67,7 +67,6 @@ const ExpandableContent: React.FC<Props> = ({ flex, children }) => {
         <button
           className={styles.toggleButton}
           onClick={() => setExpanded(true)}
-          role='button'
         >
           <ArrowDown />
         </button>
