@@ -3,7 +3,7 @@
   width: 220px;
   border-radius: 20px;
   box-shadow: var(--shadow);
-  background: var(--secondary);
+  background: var(--surface-accent);
   transition: transform 0.3s;
   text-align: center;
   overflow: hidden;
@@ -21,7 +21,7 @@
 
 .container a, .container a:hover {
   text-decoration: none;
-  color: black;
+  color: var(--on-accent);
 }
 
 .container a:hover > div,

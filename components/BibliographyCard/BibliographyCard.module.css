@@ -1,5 +1,6 @@
 .box {
-  background: var(--secondary);
+  background: var(--surface-accent);
+  color: var(--on-accent);
   padding: 16px;
   border-radius: 5px;
   box-shadow: var(--shadow);

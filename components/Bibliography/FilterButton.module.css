@@ -1,5 +1,6 @@
 .filterButton {
-  background: var(--thirdary);
+  background: var(--surface-muted);
+  color: var(--fg);
   border: none;
   padding: 6px;
   display: flex;
@@ -8,6 +9,11 @@
   transition: 0.2s;
   font-size: 1rem;
   border-radius: 3px;
+}
+
+.selected {
+  background: var(--selected-bg);
+  color: var(--selected-fg);
 }
 
 .filterButton:hover {

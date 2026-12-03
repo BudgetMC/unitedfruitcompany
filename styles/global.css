@@ -1,17 +1,44 @@
 :root {
-  --primary: #f6f6ee;
-  --secondary: #e6d300;
-  --thirdary: #ffffe0;
-  --darkBackground: #3a3a3a;
+  color-scheme: light dark;
+
+  --accent: #e6d300;
+
+  --bg: #f6f6ee;
+  --fg: #111111;
+  --surface-accent: #e6d300;
+  --on-accent: #000000;
+  --surface-muted: #ffffe0;
+  --surface-inverse: #3a3a3a;
+  --on-dark: #f6f6ee;
+  --selected-bg: #3a3a3a;
+  --selected-fg: #ffffff;
+  --link-hover-bg: yellow;
+  --link-hover-fg: black;
+
   --navHeight: 100px;
   --shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 16px 0 rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1b17;
+    --fg: #ebe8dc;
+    --surface-accent: #4f4812;
+    --on-accent: #f6f2d6;
+    --surface-muted: #2a2820;
+    --surface-inverse: #2e2e2e;
+    --selected-bg: #e6d300;
+    --selected-fg: #111111;
+    --shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5), 0 6px 16px 0 rgba(0, 0, 0, 0.5);
+  }
 }
 
 html,
 body {
   padding: 0;
   margin: 0;
-  background-color: var(--primary);
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: 'Alegreya';
 }
 
@@ -42,8 +69,8 @@ a {
 }
 
 a:hover {
-  background: yellow;
-  color: black;
+  background: var(--link-hover-bg);
+  color: var(--link-hover-fg);
 }
 
 * {

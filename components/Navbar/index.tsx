@@ -50,7 +50,7 @@ const Navbar: React.FC = () => {
   };
 
   const backgroundStyle = useMemo(() => ({
-    backgroundColor: pathname === "/" ? "rgba(0, 0, 0, 0.6)" : "#3a3a3a"
+    backgroundColor: pathname === "/" ? "rgba(0, 0, 0, 0.6)" : "var(--surface-inverse)"
   }), [pathname]);
 
   return (

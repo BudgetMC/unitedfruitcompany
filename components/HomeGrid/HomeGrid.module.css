@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary);
+  color: var(--on-dark);
   filter: grayscale(1);
   border-radius: 5px;
   transition: filter 0.2s;

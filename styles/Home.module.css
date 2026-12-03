@@ -1,5 +1,5 @@
 .main {
-  color: var(--primary);
+  color: var(--on-dark);
 }
 
 .mainContent {
@@ -14,7 +14,7 @@
   font-family: "Special Elite";
   z-index: 1;
   margin: auto;
-  color: var(--primary);
+  color: var(--on-dark);
 }
 
 .mainContent::before {

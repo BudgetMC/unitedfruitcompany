@@ -22,8 +22,8 @@
 }
 
 .tagItem {
-  background: var(--secondary);
-  color: black;
+  background: var(--surface-accent);
+  color: var(--on-accent);
   padding: 5px;
   border-radius: 5px;
   user-select: none;
@@ -38,7 +38,7 @@
   display: none;
   background: none;
   border: none;
-  color: white;
+  color: var(--on-dark);
 }
 
 .toggleButton:hover {

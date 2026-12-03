@@ -10,8 +10,9 @@
 .button {
   height: 40px;
   width: 40px;
-  background: var(--secondary);
-  border: 1px solid var(--darkBackground);
+  background: var(--surface-accent);
+  color: var(--on-accent);
+  border: 1px solid var(--surface-inverse);
   border-radius: 10px;
   transition: filter 0.2s;
   box-shadow: var(--shadow);

@@ -37,14 +37,14 @@
   width: 100%;
   height: var(--navHeight);
   z-index: 10000;
-  color: var(--primary);
+  color: var(--on-dark);
   box-shadow: 0 1px 2px black;
   font-family: "Alegreya Sans";
 }
 
 .nav a:hover {
   background: none;
-  color: var(--secondary);
+  color: var(--accent);
 }
 
 .nav img {

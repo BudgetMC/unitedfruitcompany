@@ -20,11 +20,11 @@
 }
 
 .pane {
-  background: var(--darkBackground);
+  background: var(--surface-inverse);
   margin-top: 115px;
   border-radius: 10px;
-  font-family: "Alegreya Sans";
-  color: white;
+  font-family: "Alegreya Sans", serif;
+  color: var(--on-dark);
   box-shadow: var(--shadow);
 }
 
@@ -40,7 +40,7 @@
   background: rgba(1, 1, 1, 0);
   padding: 0;
   transition: 0.2s;
-  color: black;
+  color: var(--fg);
 }
 
 .resetButton:hover {

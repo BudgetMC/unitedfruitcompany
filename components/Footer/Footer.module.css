@@ -1,5 +1,5 @@
 .footerContainer {
   text-align: center;
   padding: 2rem 0;
-  background: var(--thirdary);
+  background: var(--surface-muted);
 }
