@@ -36,7 +36,7 @@ Reusable React components are stored in the `/components` folder.
 - `Image`: A special image component that fades into view when it finishes loading. It takes a source URL and alt text as props.
 - `Navbar`: The navbar, pretty self-explanatory.
 - `NavOffset`: All it does is use a bit of logic to determine whether to include a `margin-top` property depending on whether we want the navbar to overlap the content or not. Everything is wrapped in this component in `/pages/_app.tsx`.
-- `PagePicker`: Provides a nice menu to navigate between pages in a paginated post list. For props it requires the number of pages and a `setPage` callback.
+- `PagePicker`: Provides a nice menu to navigate between pages in a paginated post list.
 - `Post`: Displays the contents of a text post, with some simple logic for handling featured images.
 - `PostCard`: A card that takes a post object as a prop, and displays the title and featured image. Intended to be used to list text-based posts, e.g. on the `/biographies` page.
 - `PostList`: Given an array of posts, `PostList` spits out a header, a bunch of `PostCard`s, and a `SearchPane` with tag suggestions.
@@ -50,5 +50,4 @@ Reusable React components are stored in the `/components` folder.
 
 Custom hooks are stored in the `/hooks` folder.
 
-- `usePageQuery`: Given a category and a list of initial/placeholder posts, this hook keeps track of the `page` query parameter in the URL and fetches posts accordingly.
 - `useScreenHeight`: iOS messes up its window.innerHeight calculation when the URL bar is expanded. This hook will check if the user is on iOS and provide the alternative screen.height value instead. It will return window.innerheight for any other device.

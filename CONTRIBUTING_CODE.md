@@ -24,7 +24,7 @@ The `pages` folder is mapped to the parameters in the URL. For example, `pages/d
 
 Pages, like React components, receive all their data as "props". Next.js uses functions called `getStaticProps` and `getStaticPaths` to fetch data at build time. These functions are defined at the bottom of each page file, below the page contents.
 
-Other stuff, like the search functionality, can't be included in static generation. The code to handle this goes into `pages/api`, which has the same path system as the regular pages: `pages/api/search/[query.ts]` represents `https://unitedfruitcompany.com/api/search/whatever`. You can fetch from these URLs inside of components. Check out the code in `hooks/usePageQuery.tsx` for an example of how we fetch posts from Wordpress's API to match a search query.
+Other stuff, like the search functionality, can't be included in static generation. The code to handle this goes into `pages/api`, which has the same path system as the regular pages: `pages/api/search/[query.ts]` represents `https://unitedfruitcompany.com/api/search/whatever`. You can fetch from these URLs inside of components.
 
 I know that's not a very in-depth explanation of how to use Next.js if you haven't used it, but I'm hoping their [documentation](https://nextjs.org/docs) is still available by the time you're reading this. It will go into more detail.
 
