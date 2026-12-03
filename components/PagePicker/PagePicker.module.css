@@ -8,8 +8,12 @@
 }
 
 .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 40px;
   width: 40px;
+  text-decoration: none;
   background: var(--surface-accent);
   color: var(--on-accent);
   border: 1px solid var(--surface-inverse);
@@ -21,4 +25,8 @@
 .button:hover, .button:focus {
   cursor: pointer;
   filter: brightness(0.8);
+}
+.current {
+  background: var(--selected-bg);
+  color: var(--selected-fg);
 }

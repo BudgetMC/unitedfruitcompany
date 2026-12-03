@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getPageCount, getPostsForDisplay, getTags } from "../../lib/posts";
+import { getAllPostsForDisplay, getTags } from "../../lib/posts";
 import PostListPage from "../../components/PostListPage";
 
 export const metadata: Metadata = {
@@ -9,15 +9,14 @@ export const metadata: Metadata = {
 };
 
 export default async function BiographiesPage() {
-  const [posts, pageCount, tags] = await Promise.all([
-    getPostsForDisplay("Biographies"),
-    getPageCount("Biographies"),
+  const [posts, tags] = await Promise.all([
+    getAllPostsForDisplay("Biographies"),
     getTags("Biographies"),
   ]);
 
   return (
     <Suspense>
-      <PostListPage category="biographies" label="Biographies" initialPosts={posts} pageCount={pageCount} tags={tags} />
+      <PostListPage label="Biographies" posts={posts} tags={tags} />
     </Suspense>
   );
 }

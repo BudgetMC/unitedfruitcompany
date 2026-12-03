@@ -3,6 +3,20 @@
 import { decode } from "html-entities";
 import { ListedPost, Post, Tags } from "./types";
 
+export const POSTS_PER_PAGE = 20;
+
+export const postRouteCategories = [
+  "articles",
+  "biographies",
+  "documents",
+  "timeline",
+];
+
+export const getPostPath = (post: Pick<Post, "categories" | "slug">) => {
+  const category = post.categories.find((c) => postRouteCategories.includes(c));
+  return category ? `/${category}/${post.slug}` : null;
+};
+
 const fetchJSON = async (url: string) => {
   const response = await fetch(url);
 
@@ -11,14 +25,6 @@ const fetchJSON = async (url: string) => {
   }
 
   return response.json();
-};
-
-export const getPage = async (url: string, page: number) => {
-  console.log(`Getting single page ${page} from ${url}`);
-
-  const json = await fetchJSON(`${url}&page=${page}`);
-
-  return json.posts as Post[];
 };
 
 export const getPaginatedResponse = async (

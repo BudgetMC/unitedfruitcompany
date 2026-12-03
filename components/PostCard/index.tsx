@@ -1,4 +1,5 @@
 import { ListedPost } from "../../lib/types";
+import { getPostPath } from "../../lib/common";
 import Link from "next/link";
 import styles from './PostCard.module.css';
 
@@ -22,7 +23,7 @@ const PostCard: React.FC<Props> = ({ post }) => {
 
   return (
     <div className={styles.container}>
-      <Link href={`/${post.categories[0]}/${post.slug}`} passHref>
+      <Link href={getPostPath(post) ?? `/${post.categories[0]}/${post.slug}`} passHref>
         <div className={styles.card}>
           <div className={styles.cardContent}>
             <div className={styles.imageContainer}>

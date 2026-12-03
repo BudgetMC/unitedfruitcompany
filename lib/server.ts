@@ -6,7 +6,6 @@
 import {
   formatListedPosts,
   formatPosts,
-  getPage,
   getPaginatedResponse,
 } from "./common";
 
@@ -19,15 +18,6 @@ export const getCategory = async (category: string) => {
       `${postsURL}&category=${category}`
     );
     return formatPosts(posts);
-  } catch (e: any) {
-    return { error: e.message };
-  }
-};
-
-export const getCategoryPage = async (category: string, page: number) => {
-  try {
-    const posts = await getPage(`${postsURL}&category=${category}`, page);
-    return formatListedPosts(posts);
   } catch (e: any) {
     return { error: e.message };
   }

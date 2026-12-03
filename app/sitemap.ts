@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import getPosts from "../lib/cache";
+import { getPostPath } from "../lib/common";
 
 const baseUrl = "https://www.unitedfruitcompany.com"
 
@@ -11,8 +12,6 @@ const categorySlugs = [
   'resources',
   'timeline'
 ]
-
-const postRouteCategories = ['articles', 'biographies', 'documents', 'timeline']
 
 export default async function generateSiteMaps(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts()
@@ -32,11 +31,11 @@ export default async function generateSiteMaps(): Promise<MetadataRoute.Sitemap>
   }
 
   for (const post of posts) {
-    const routeCategory = post.categories.find((c) => postRouteCategories.includes(c))
+    const path = getPostPath(post)
 
-    if (routeCategory) {
+    if (path) {
       items.push({
-        url: `${baseUrl}/${routeCategory}/${post.slug}`,
+        url: `${baseUrl}${path}`,
         lastModified: new Date(post.date),
         changeFrequency: 'monthly',
         priority: 1

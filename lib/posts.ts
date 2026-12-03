@@ -53,27 +53,6 @@ export const getBibliography = async () => {
   });
 };
 
-export const getCategoryFirstPage = async (category: string) => {
-  const posts = await getPosts();
-
-  const postsInCategory = posts.filter((post) =>
-    post.categories.includes(category.toLowerCase())
-  );
-
-  return postsInCategory.slice(0, 20);
-};
-
-export const getPageCount = async (category: string) => {
-  const posts = await getPosts();
-
-  const postsInCategory = posts.filter((post) =>
-    post.categories.includes(category.toLowerCase())
-  );
-
-  // 20 results per page, so we can do this little operation to get the page count
-  return Math.max(1, Math.ceil(postsInCategory.length / 20));
-};
-
 export const getSlugs = async (category: string) => {
   const posts = await getCategory(category);
 
@@ -147,11 +126,6 @@ const toListedPost = (post: Post): ListedPost => ({
   tags: post.tags,
   featured_image: post.featured_image ? post.featured_image : null,
 });
-
-export const getPostsForDisplay = async (category: string) => {
-  const posts = await getCategoryFirstPage(category);
-  return posts.map(toListedPost);
-};
 
 export const getAllPostsForDisplay = async (category: string) => {
   const posts = await getCategory(category);
